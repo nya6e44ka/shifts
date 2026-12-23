@@ -1,6 +1,6 @@
 // Кэш оболочки приложения: открывается без сети, обновляется в фоне.
 // Поменяли файлы — увеличьте номер версии.
-const CACHE = "shifts-v3";
+const CACHE = "shifts-v4";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./apple-touch-icon-dark.png"];
 
 self.addEventListener("install", e => {

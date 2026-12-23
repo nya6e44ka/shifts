@@ -372,12 +372,28 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .rules{font-size:14px;line-height:1.6}
 .rules b{font-weight:700}
 #paste-t{width:100%;min-height:200px;border:0;background:var(--card);border-radius:16px;padding:12px;font-size:15px;color:var(--fg);resize:vertical}
+
+/* ===== компактный док ===== */
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 92px)}
+.dock{justify-content:center;gap:8px;bottom:calc(env(safe-area-inset-bottom) + 8px)}
+.tabbar{flex:none;width:276px;height:56px;border-radius:28px;padding:4px}
+.tabbar .ind{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:24px}
+.tabbar button{font-size:10px;gap:1px}
+.tabbar svg{width:22px;height:22px}
+.fab{width:56px;height:56px}
+.fab svg{width:24px;height:24px}
+#toast{bottom:calc(env(safe-area-inset-bottom) + 78px)}
+.glass{box-shadow:0 8px 28px var(--gl-sh),inset 0 0 0 .5px var(--gl-hi),inset 1.5px 1.5px 3px var(--gl-hi),inset -1px -1px 3px rgba(255,255,255,.12)}
+.fab{box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 45%,transparent),inset 0 1.5px 0 rgba(255,255,255,.55),inset 1px 1px 3px rgba(255,255,255,.35),inset -2px -3px 6px rgba(0,0,0,.14)}
+html.xg .tabbar.glass{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.xg .tabbar .ind{display:none}
 </style>
 </head>
 <body>
 
 <div class="topbar glass" id="topbar"><span id="tbt">Смены</span></div>
 
+<main id="gsrc">
 <section class="screen on" id="s-home">
   <h1>Смены <span class="dot" id="dot" title="Синхронизация"></span></h1>
   <div id="home-blocks"></div>
@@ -401,7 +417,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <button class="srow" data-sub="sync"><span class="ic" style="background:#0578FE"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4"/></svg></span><span class="nm">Синхронизация</span><span class="dt" id="dt-sync"></span><span class="chev">›</span></button>
       <button class="srow" data-sub="data"><span class="ic" style="background:#12A150"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="nm">Перенос смен</span><span class="chev">›</span></button>
     </div>
-    <div class="ver">Смены · версия 4</div>
+    <div class="ver">Смены · версия 4.2</div>
   </div>
 
   <div class="sub" id="sub-price">
@@ -424,6 +440,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <button class="linkbtn" id="icUp" style="margin-top:10px">Загрузить свою картинку…</button><input type="file" id="icFile" accept="image/*" hidden><div class="msg" id="icMsg" style="min-height:0;margin:4px 0 0"></div>
       <p class="hint" style="margin-top:12px">iOS не умеет менять иконку на лету. Лучше всего квадрат 1080×1080 без прозрачности и без скруглений: iOS скруглит сам. Не квадрат обрежется по центру. Выберите вариант, затем удалите старую иконку с экрана «Домой» и добавьте приложение заново из Safari: Поделиться → «На экран “Домой”». Данные вернутся из синхронизации, понадобится только вставить токен.</p>
     </div>
+    <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-weight:600">Экспериментальное стекло</div><div class="hint" style="margin:2px 0 0">Настоящее преломление для нижней панели (библиотека liquid-glass). На телефоне может тормозить. Если что-то не так, выключите.</div></div><label class="sw2"><input type="checkbox" id="xgs"><span></span></label></div>
     <h2>Главная</h2>
     <div class="card" id="blk"></div>
     <p class="hint">Стрелками меняйте порядок блоков, переключателем скрывайте лишние.</p>
@@ -462,6 +479,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="msg" id="impmsg" style="margin-top:8px"></div>
   </div>
 </section>
+</main>
 
 <div id="scrim"></div>
 
@@ -511,11 +529,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <div id="toast" class="glass"><span id="toast-t"></span><button id="toast-b">Отменить</button></div>
 
 <nav class="dock">
-  <div class="tabbar glass"><i class="ind" id="ind"></i>
-    <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="4"/><path d="M3.5 9.5h17M8 3v3M16 3v3"/></svg>Смены</button>
-    <button data-tab="plan"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>План</button>
-    <button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>Итоги</button>
-    <button data-tab="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>Настройки</button>
+  <div class="tabbar glass" role="tablist"><i class="ind" id="ind"></i>
+    <button data-tab="home" class="on" role="tab" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="4"/><path d="M3.5 9.5h17M8 3v3M16 3v3"/></svg>Смены</button>
+    <button data-tab="plan" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>План</button>
+    <button data-tab="stats" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>Итоги</button>
+    <button data-tab="set" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>Настройки</button>
   </div>
   <button class="fab" id="fab" aria-label="Добавить смены"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 </nav>
@@ -1168,7 +1186,7 @@ function renderStats(){
   var A=achHtml();
   h+='<h2>Достижения · '+A.n+' из '+ACH.length+'</h2>'+A.html;
   $("stats-body").innerHTML=h;
-  if(animStats){countUp(document.querySelector("#stats-body .big .v"),money?o.pay:o.h,money?rub:fmtH);animStats=false;}
+  animStats=false;
 }
 
 /* ----- оформление и настройки ----- */
@@ -1554,6 +1572,27 @@ $("pnew").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDe
 });
 $("pfetch").addEventListener("click",async function(){var b=this,m=$("pfmsg");b.disabled=true;m.className="msg";m.textContent="Загружаю…";var r=await fetchSchedule();b.disabled=false;m.className="msg"+(r.ok?"":" err");m.textContent=r.ok?"Загружено пар: "+r.n:"Не удалось: "+r.err+". Используйте «Вставить вручную» на вкладке «План».";renderPlanUI();});
 
+/* ---------- экспериментальное стекло ---------- */
+function xgOff(){
+  jset("pizza.xg",0); document.documentElement.classList.remove("xg");
+  var t=document.querySelector(".tabbar"); if(t){t.removeAttribute("data-glass");t.removeAttribute("data-glass-source");}
+}
+function xgOn(){
+  var sc=document.createElement("script"); sc.src="liquid-glass.min.js";
+  sc.onload=function(){
+    try{
+      var t=document.querySelector(".tabbar");
+      document.documentElement.classList.add("xg");
+      t.setAttribute("data-glass-source","#gsrc"); t.setAttribute("data-glass","tabs");
+    }catch(e){xgOff();}
+  };
+  sc.onerror=xgOff; document.head.appendChild(sc);
+}
+window.addEventListener("error",function(e){if(e&&e.filename&&e.filename.indexOf("liquid-glass")>=0) xgOff();});
+$("xgs").checked=!!jget("pizza.xg",0);
+$("xgs").addEventListener("change",function(){jset("pizza.xg",this.checked?1:0);location.reload();});
+if(jget("pizza.xg",0)) xgOn();
+
 /* ---------- вкладки и подстраницы ---------- */
 var TITLES={home:"Смены",plan:"План",stats:"Итоги",set:"Настройки"}, ORDER=["home","plan","stats","set"], SUBS=["price","look","plan","sync","data"];
 var SUBT={price:"Цена и цели",look:"Оформление",plan:"Пары и подбор",sync:"Синхронизация",data:"Перенос смен"}, subOpen=null, curTab="home";
@@ -1573,7 +1612,7 @@ function show(name){
   closeSheet(); curTab=name;
   ORDER.forEach(function(n){$("s-"+n).className="screen"+(n===name?" on":"");});
   var tb=document.querySelectorAll(".tabbar button");
-  for(var i=0;i<tb.length;i++) tb[i].className=tb[i].getAttribute("data-tab")===name?"on":"";
+  for(var i=0;i<tb.length;i++){var on=tb[i].getAttribute("data-tab")===name; tb[i].className=on?"on":""; tb[i].setAttribute("aria-selected",on?"true":"false");}
   $("ind").style.transform="translateX("+(ORDER.indexOf(name)*100)+"%)";
   window.scrollTo(0,0); $("topbar").className="topbar glass";
   if(name==="home"){animHome=true;renderHome();}
